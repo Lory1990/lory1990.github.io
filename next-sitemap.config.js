@@ -47,6 +47,12 @@ module.exports = {
     // Hidden service pages (IT and EN): noindex and not advertised in the sitemap.
     "/it/servizi",
     "/en/servizi",
+    "/it/cto-piccole-imprese",
+    "/en/cto-piccole-imprese",
+    "/it/ai-architect",
+    "/en/ai-architect",
+    "/it/crm",
+    "/en/crm",
   ],
   // While the blog has no posts, keep every /blog URL out of the sitemap: the
   // index is noindex in that state (see generateMetadata in src/app/blog) and

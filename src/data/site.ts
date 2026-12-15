@@ -27,6 +27,54 @@ export const siteConfig = {
   ],
   contactFormRules: [
     {
+      route: "/it/crm",
+      exact: true,
+      title: "Hai un CRM da costruire?",
+      subtitle: "Raccontami come gestisci clienti e trattative oggi, e ne parliamo.",
+    },
+    {
+      route: "/en/crm",
+      exact: true,
+      title: "Need a CRM built?",
+      subtitle: "Tell me how you manage customers and deals today, and we'll talk.",
+    },
+    {
+      route: "/it/servizi",
+      exact: true,
+      title: "Parliamone",
+      subtitle: "Scrivimi due righe sulla tua azienda: ti rispondo con un'idea concreta.",
+    },
+    {
+      route: "/en/servizi",
+      exact: true,
+      title: "Let's talk",
+      subtitle: "Send me a few lines about your company and I'll reply with a concrete idea.",
+    },
+    {
+      route: "/it/cto-piccole-imprese",
+      exact: true,
+      title: "Hai costi IT da controllare?",
+      subtitle: "Raccontami la tua azienda: ti dico da dove partirei.",
+    },
+    {
+      route: "/en/cto-piccole-imprese",
+      exact: true,
+      title: "Need your IT costs under control?",
+      subtitle: "Tell me about your company and I'll tell you where I'd start.",
+    },
+    {
+      route: "/it/ai-architect",
+      exact: true,
+      title: "Quale processo vuoi automatizzare?",
+      subtitle: "Scrivimi quale attività ti porta via più tempo, e ne parliamo.",
+    },
+    {
+      route: "/en/ai-architect",
+      exact: true,
+      title: "Which process should we automate?",
+      subtitle: "Tell me which task takes up most of your time, and we'll talk about it.",
+    },
+    {
       route: "/",
       exact: true,
       title: "Looking for a technology leader?",
