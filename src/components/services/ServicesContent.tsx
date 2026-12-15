@@ -1,47 +1,12 @@
-import type { Metadata } from "next"
 import PageWrapper from "@/components/layout/PageWrapper"
 import SectionTitle from "@/components/ui/SectionTitle"
 import ContactSection from "@/components/sections/ContactSection"
 import ScrollReveal from "@/components/ui/ScrollReveal"
+import type { ServicesCopy } from "@/data/services-copy"
 
 // Pagina non in menu, non in sitemap, non indicizzabile.
 // Raggiungibile solo con il link diretto.
-export const metadata: Metadata = {
-  title: "CTO fractional per PMI",
-  description:
-    "CTO fractional per piccole imprese fino a 10 dipendenti: assessment IT, guida tecnica continuativa e progetti AI piccoli.",
-  robots: { index: false, follow: false },
-}
-
-const services = [
-  {
-    title: "Assessment IT",
-    body: "In due o tre settimane faccio l'inventario di software, abbonamenti e licenze, verifico chi ha accesso a cosa, controllo backup e sicurezza di base e rivedo i contratti con i fornitori. Ricevi un documento con le priorità e una stima del risparmio possibile, ordinata per impatto.",
-  },
-  {
-    title: "CTO fractional",
-    body: "Un canone mensile per poche ore di guida tecnica: scelta dei fornitori, controllo della spesa, decisioni sulla tecnologia. Parli direttamente con me, senza intermediari.",
-  },
-  {
-    title: "Progetti tecnici e AI",
-    body: "Automatizzo un processo, creo un assistente interno o integro strumenti AI. Progetti piccoli, con un obiettivo misurabile.",
-  },
-]
-
-const problems = [
-  {
-    question: "Paghi per software che non usi?",
-    answer:
-      "Licenze, abbonamenti e strumenti duplicati sono quasi sempre il primo risparmio. Te lo mostro con i numeri.",
-  },
-  {
-    question: "Nessuno decide sulla tecnologia?",
-    answer:
-      "Compri software in base all'ultimo fornitore che ha chiamato. Ti aiuto a scegliere con criterio.",
-  },
-]
-
-export default function ServicesPage() {
+export default function ServicesContent({ copy }: { copy: ServicesCopy }) {
   return (
     <>
       {/* Hero */}
@@ -50,15 +15,13 @@ export default function ServicesPage() {
         <PageWrapper className="relative z-10">
           <ScrollReveal>
             <p className="text-sm font-medium uppercase tracking-[0.3em] text-gold">
-              Consulenza tecnica
+              {copy.eyebrow}
             </p>
             <h1 className="mt-2 font-heading text-4xl text-text-primary md:text-5xl">
-              CTO fractional per piccole imprese
+              {copy.title}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-secondary">
-              Ti aiuto a capire dove la tecnologia ti fa risparmiare o crescere,
-              e a realizzarla senza assumere un CTO a tempo pieno. Lavoro con PMI
-              fino a 10 dipendenti.
+              {copy.lead}
             </p>
           </ScrollReveal>
         </PageWrapper>
@@ -67,9 +30,9 @@ export default function ServicesPage() {
       {/* Servizi */}
       <PageWrapper className="py-16">
         <ScrollReveal>
-          <SectionTitle>Come posso aiutarti</SectionTitle>
+          <SectionTitle>{copy.servicesTitle}</SectionTitle>
           <div className="grid gap-6 md:grid-cols-3">
-            {services.map((service) => (
+            {copy.services.map((service) => (
               <div
                 key={service.title}
                 className="rounded-lg border border-border bg-surface p-6"
@@ -89,9 +52,9 @@ export default function ServicesPage() {
       {/* Problemi */}
       <PageWrapper className="pb-16">
         <ScrollReveal>
-          <SectionTitle>Problemi che risolvo</SectionTitle>
+          <SectionTitle>{copy.problemsTitle}</SectionTitle>
           <div className="grid gap-6 md:grid-cols-2">
-            {problems.map((problem) => (
+            {copy.problems.map((problem) => (
               <div
                 key={problem.question}
                 className="rounded-lg border border-gold/40 bg-surface p-6"
@@ -106,10 +69,7 @@ export default function ServicesPage() {
             ))}
           </div>
           <p className="mt-8 max-w-3xl leading-relaxed text-text-secondary">
-            Un riferimento concreto: in un gruppo finanziario ho tagliato circa
-            il 70% dei costi IT ricorrenti, oltre 700 mila euro, con
-            rinegoziazione dei fornitori e ottimizzazione del cloud. Ho anche
-            costruito il reparto IT da zero.
+            {copy.caseStudy}
           </p>
         </ScrollReveal>
       </PageWrapper>
@@ -117,10 +77,9 @@ export default function ServicesPage() {
       {/* Per chi è */}
       <PageWrapper className="pb-16">
         <ScrollReveal>
-          <SectionTitle>Per chi è</SectionTitle>
+          <SectionTitle>{copy.audienceTitle}</SectionTitle>
           <p className="max-w-3xl leading-relaxed text-text-secondary">
-            Titolari di PMI fino a 10 dipendenti che vogliono una guida tecnica
-            senza un dipendente a tempo pieno.
+            {copy.audience}
           </p>
         </ScrollReveal>
       </PageWrapper>
