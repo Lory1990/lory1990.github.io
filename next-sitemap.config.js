@@ -44,6 +44,8 @@ module.exports = {
     // empty. They are already noindex — see PLACEHOLDER_SLUG in src/lib/blog.
     "/blog/no-posts-yet",
     "/blog/category/no-posts-yet",
+    // Hidden service page: noindex and not advertised in the sitemap.
+    "/servizi",
   ],
   // While the blog has no posts, keep every /blog URL out of the sitemap: the
   // index is noindex in that state (see generateMetadata in src/app/blog) and
