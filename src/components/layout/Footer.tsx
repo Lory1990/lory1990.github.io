@@ -1,17 +1,16 @@
 import { iubenda, siteConfig } from "@/data/site"
 import { GithubIcon, LinkedinIcon } from "@/components/icons/SocialIcons"
+import PolicyLink from "@/components/content/PolicyLink"
 
 const socialLinks = [
   { icon: GithubIcon, href: siteConfig.social.github, label: "GitHub" },
   { icon: LinkedinIcon, href: siteConfig.social.linkedin, label: "LinkedIn" },
 ]
 
-const policyLinks = iubenda.privacyPolicyUrl
-  ? [
-      { label: "Privacy policy", href: iubenda.privacyPolicyUrl },
-      { label: "Cookie policy", href: iubenda.cookiePolicyUrl },
-    ]
-  : []
+const policyLinks = [
+  { label: "Privacy policy", href: iubenda.privacyPolicyUrl },
+  { label: "Cookie policy", href: iubenda.cookiePolicyUrl },
+].flatMap(({ label, href }) => (href ? [{ label, href }] : []))
 
 export default function Footer() {
   return (
@@ -48,15 +47,13 @@ export default function Footer() {
           {(policyLinks.length > 0 || iubenda.widgetUrl) && (
             <nav aria-label="Legal" className="flex flex-wrap justify-center gap-4">
               {policyLinks.map(({ label, href }) => (
-                <a
+                <PolicyLink
                   key={label}
                   href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="transition-colors hover:text-gold"
                 >
                   {label}
-                </a>
+                </PolicyLink>
               ))}
               {iubenda.widgetUrl && (
                 // iubenda opens the consent preferences on any link with this class.
