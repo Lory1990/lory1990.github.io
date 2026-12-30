@@ -1,9 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
 import {
-  TrendingDown,
-  Users,
-  Shield,
   Mic,
   Code,
   ExternalLink,
@@ -11,10 +8,9 @@ import {
   Building2,
   Landmark,
   ArrowRight,
-  Layers,
   ShieldCheck,
 } from "lucide-react"
-import HeroSection from "@/components/sections/HeroSection"
+import BuildStory from "@/components/sections/BuildStory"
 import ContactSection from "@/components/sections/ContactSection"
 import PageWrapper from "@/components/layout/PageWrapper"
 import SectionTitle from "@/components/ui/SectionTitle"
@@ -48,36 +44,6 @@ const sideProjects = [
   },
 ]
 
-const managerialQualities = [
-  {
-    icon: TrendingDown,
-    title: "Cost Optimization",
-    value: "-€700k",
-    description:
-      "Cut over €700k (~70%) of recurring IT costs through vendor renegotiations, cloud optimization, and strategic insourcing.",
-  },
-  {
-    icon: Users,
-    title: "Team Building",
-    description:
-      "Built an IT department from scratch and mentored two developers into technology leaders, creating a self-sustaining engineering culture.",
-  },
-  {
-    icon: Shield,
-    title: "IT Governance",
-    value: "100%",
-    description:
-      "Established complete IT governance for a CONSOB-regulated platform and wrote the full IT policy framework required by Bank of Italy and CONSOB, from disaster recovery to business continuity.",
-  },
-  {
-    icon: Layers,
-    title: "Platform Transformation",
-    value: "Excel → DevOps",
-    description:
-      "Turned a software development lifecycle governed by a single Excel file into an orchestrated Agile process on Azure DevOps, from backlog to release.",
-  },
-]
-
 const stats = [
   { value: "10+", label: "Years Experience" },
   { value: "70%", label: "IT Costs Reduced" },
@@ -107,7 +73,7 @@ export default function HomePage() {
           mainEntity: { "@id": PERSON_ID },
         }}
       />
-      <HeroSection />
+      <BuildStory />
 
       {/* Stats bar */}
       <div className="border-y border-border bg-surface/50 py-12">
@@ -322,66 +288,33 @@ export default function HomePage() {
         </PageWrapper>
       </div>
 
-      {/* Managerial Qualities */}
-      <PageWrapper className="py-24">
-          <ScrollReveal>
-            <SectionTitle>What I Bring to the Table</SectionTitle>
-          </ScrollReveal>
-          <div className="grid gap-6 md:grid-cols-2">
-            {managerialQualities.map((quality, i) => (
-              <ScrollReveal key={quality.title} delay={i * 0.08}>
-                <div className="group rounded-lg border border-border bg-surface p-8 transition-all hover:border-gold/30">
-                  <div className="flex items-start gap-5">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-background text-gold transition-colors group-hover:border-gold/30">
-                      <quality.icon size={22} />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-3">
-                        <h3 className="font-heading text-lg text-text-primary">
-                          {quality.title}
-                        </h3>
-                        {"value" in quality && quality.value && (
-                          <span className="rounded-sm bg-gold/10 px-2 py-0.5 text-xs font-semibold text-gold">
-                            {quality.value}
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-3 leading-relaxed text-text-secondary">
-                        {quality.description}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-
-          {/* Tech CTA */}
-          <ScrollReveal>
-            <Link
-              href="/about/tech"
-              className="group mt-12 flex flex-col items-start gap-4 rounded-lg border border-border bg-surface p-6 no-underline transition-all hover:border-gold/30 sm:flex-row sm:items-center sm:justify-between"
-            >
-              <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gold/10 text-gold">
-                  <Code size={22} />
-                </div>
-                <div>
-                  <h3 className="font-heading text-lg text-text-primary">
-                    Full Stack Expertise
-                  </h3>
-                  <p className="mt-1 text-sm text-text-muted">
-                    React, Java, Node.js, Kubernetes, AWS, Azure &mdash; I never
-                    stopped being hands-on.
-                  </p>
-                </div>
+      {/* Tech CTA */}
+      <PageWrapper className="py-16">
+        <ScrollReveal>
+          <Link
+            href="/about/tech"
+            className="group flex flex-col items-start gap-4 rounded-lg border border-border bg-surface p-6 no-underline transition-all hover:border-gold/30 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div className="flex items-center gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gold/10 text-gold">
+                <Code size={22} />
               </div>
-              <span className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-wider text-gold">
-                Tech skills
-                <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-              </span>
-            </Link>
-          </ScrollReveal>
+              <div>
+                <h3 className="font-heading text-lg text-text-primary">
+                  Full Stack Expertise
+                </h3>
+                <p className="mt-1 text-sm text-text-muted">
+                  React, Java, Node.js, Kubernetes, AWS, Azure &mdash; I never
+                  stopped being hands-on.
+                </p>
+              </div>
+            </div>
+            <span className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-wider text-gold">
+              Tech skills
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+            </span>
+          </Link>
+        </ScrollReveal>
       </PageWrapper>
 
       {/* Speaking & Thought Leadership */}
