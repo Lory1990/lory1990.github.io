@@ -1,6 +1,7 @@
 import HeroSection from "@/components/sections/HeroSection"
 import PageWrapper from "@/components/layout/PageWrapper"
 import StoryCanvas from "@/components/three/StoryCanvas"
+import StoryLoader from "@/components/three/StoryLoader"
 
 // One step per beat of the Blender timeline (blender/build_swarm.py) and per
 // formation of the swarm (src/components/three/swarm.ts), in this order: the
@@ -49,7 +50,9 @@ export default function BuildStory() {
         <div
           data-story-stage
           className="absolute -inset-x-6 top-[8%] h-[min(50%,calc(92%-19rem))] beside:top-[11%] beside:right-[3%] beside:left-[48%] beside:h-[76%]"
-        />
+        >
+          <StoryLoader />
+        </div>
         <StoryCanvas scene="swarm" />
       </div>
 

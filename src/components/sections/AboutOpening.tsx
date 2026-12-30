@@ -4,6 +4,7 @@ import { ArrowDown } from "lucide-react"
 import { GithubIcon, LinkedinIcon } from "@/components/icons/SocialIcons"
 import PageWrapper from "@/components/layout/PageWrapper"
 import StoryCanvas from "@/components/three/StoryCanvas"
+import StoryLoader from "@/components/three/StoryLoader"
 import ScrollReveal from "@/components/ui/ScrollReveal"
 import { siteConfig } from "@/data/site"
 
@@ -26,7 +27,9 @@ export default function AboutOpening() {
         <div
           data-story-stage
           className="absolute inset-x-0 top-17 bottom-12 beside:top-[12%] beside:right-0 beside:bottom-auto beside:left-[55%] beside:h-[80%]"
-        />
+        >
+          <StoryLoader />
+        </div>
         <StoryCanvas scene="voyage" />
         {/* The sea ends in the page, not on an edge; beside, it also stops
             short of the words. */}

@@ -132,6 +132,9 @@
   }
 }
 
+/* Inside a story whose 3D scene is on its way (StoryCanvas.tsx marks it). */
+@custom-variant story-loading (&:is([data-story-loading] *));
+
 /* === Tailwind v4 Theme === */
 @theme {
   --color-background: var(--bg);
@@ -160,6 +163,25 @@
 
   --font-heading: "Outfit", system-ui, -apple-system, sans-serif;
   --font-body: "Nunito", system-ui, -apple-system, sans-serif;
+
+  /* The loader of a 3D scene (src/components/three/StoryLoader.tsx): only
+     transform and opacity, which keep moving while the main thread is busy
+     building the scene. */
+  --animate-orbit: orbit 1.6s linear infinite;
+  --animate-orbit-back: orbit 2.8s linear infinite reverse;
+  --animate-ember: ember 1.6s ease-in-out infinite;
+
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes ember {
+    50% {
+      opacity: 0.4;
+      transform: scale(0.7);
+    }
+  }
 }
 
 /* === Base === */

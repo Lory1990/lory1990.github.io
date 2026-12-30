@@ -4,10 +4,12 @@ import { useEffect, useRef } from "react"
 
 // The 3D runtime is large and has nothing to draw before the page is
 // interactive, so it stays out of the main bundle and loads after hydration,
-// once the story is within a screen of the viewport. The canvas fades in on
-// its first frame; if the scene cannot be shown (no WebGL, failed download)
-// the page keeps working as plain text, and the story is marked
-// `data-story-off` for a layout that wants the room it left for the scene.
+// once the story is within a screen of the viewport. While it is on its way
+// the story is marked `data-story-loading`, which is what shows the loader in
+// its stage (./StoryLoader.tsx). The canvas fades in on its first frame; if
+// the scene cannot be shown (no WebGL, failed download) the page keeps working
+// as plain text, and the story is marked `data-story-off` for a layout that
+// wants the room it left for the scene.
 //
 // Browsers take the graphics context away from pages in the background and
 // give it back empty. The scene keeps some of what it draws only there, its
@@ -36,6 +38,7 @@ export default function StoryCanvas({ scene }: { scene: keyof typeof scenes }) {
     function mount() {
       const mine = ++asked
       const wanted = () => mine === asked
+      elements.story.dataset.storyLoading = ""
       scenes[scene]()
         .then((loaded) => (wanted() ? loaded.mount(elements, wanted) : undefined))
         .then((cleanup) => {
@@ -47,12 +50,16 @@ export default function StoryCanvas({ scene }: { scene: keyof typeof scenes }) {
           console.warn("3D scene unavailable", error)
           if (wanted()) elements.story.dataset.storyOff = ""
         })
+        .finally(() => {
+          if (wanted()) delete elements.story.dataset.storyLoading
+        })
     }
 
     function unmount() {
       asked++
       dispose?.()
       dispose = undefined
+      delete elements.story.dataset.storyLoading
     }
 
     function onContextLost(event: Event) {

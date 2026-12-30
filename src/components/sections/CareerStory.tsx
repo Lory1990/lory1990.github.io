@@ -1,6 +1,7 @@
 import type { TimelineEvent } from "@/types"
 import PageWrapper from "@/components/layout/PageWrapper"
 import StoryCanvas from "@/components/three/StoryCanvas"
+import StoryLoader from "@/components/three/StoryLoader"
 
 // The career as a voyage: one pinned 3D scene, a route of light from the sea
 // up to a tower, and a station on it for every role. The roles scroll past
@@ -27,7 +28,9 @@ export default function CareerStory({ events }: { events: TimelineEvent[] }) {
           <div
             data-story-stage
             className="absolute inset-x-0 top-17 bottom-2 beside:top-[11%] beside:right-[3%] beside:bottom-auto beside:left-[48%] beside:h-[76%]"
-          />
+          >
+            <StoryLoader />
+          </div>
           <StoryCanvas scene="voyage" />
           {/* Beside, the scene stops at the edge of the text column: in
               flight the camera pulls back, and a station would end up under
