@@ -4,7 +4,7 @@ import { useState, useCallback } from "react"
 import { usePathname } from "next/navigation"
 import { Send, Loader2, CheckCircle } from "lucide-react"
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3"
-import { siteConfig } from "@/data/site"
+import { iubenda, siteConfig } from "@/data/site"
 
 export default function ContactSection() {
   const pathname = usePathname()
@@ -109,6 +109,19 @@ export default function ContactSection() {
               {pathname.startsWith("/it/")
                 ? "Salvo la tua email tra i miei contatti su Brevo e ricevo il messaggio per posta, per risponderti e ricontattarti su questa richiesta. Puoi chiedermi di cancellarli quando vuoi."
                 : "I save your email in my contacts on Brevo and receive your message by email, to reply and follow up on this request. You can ask me to delete them at any time."}
+              {iubenda.privacyPolicyUrl && (
+                <>
+                  {" "}
+                  <a
+                    href={iubenda.privacyPolicyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline transition-colors hover:text-gold"
+                  >
+                    {pathname.startsWith("/it/") ? "Informativa privacy" : "Privacy policy"}
+                  </a>
+                </>
+              )}
             </p>
           </form>
         )}

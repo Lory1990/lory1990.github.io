@@ -126,6 +126,25 @@ export const siteConfig = {
   ],
 } as const
 
+// iubenda hosts the privacy and cookie policies, and its widget shows the
+// cookie banner, keeps the consent and releases Google Analytics once the
+// visitor accepts it (see the root layout). The two ids are public and come
+// from the iubenda dashboard: the widget id is the UUID in the embed code
+// (embeds.iubenda.com/widgets/<id>.js), the policy id the number in the
+// policy link. In CI they are variables of the github-pages environment.
+// Without them the site has no banner and no policy links.
+const iubendaWidgetId = process.env.NEXT_PUBLIC_IUBENDA_WIDGET_ID
+const iubendaPolicyId = process.env.NEXT_PUBLIC_IUBENDA_POLICY_ID
+const iubendaPolicyUrl =
+  iubendaPolicyId && `https://www.iubenda.com/privacy-policy/${iubendaPolicyId}`
+
+export const iubenda = {
+  widgetUrl:
+    iubendaWidgetId && `https://embeds.iubenda.com/widgets/${iubendaWidgetId}.js`,
+  privacyPolicyUrl: iubendaPolicyUrl,
+  cookiePolicyUrl: iubendaPolicyUrl && `${iubendaPolicyUrl}/cookie-policy`,
+}
+
 export type NavItem = (typeof siteConfig.nav)[number]
 
 // The navigation a visitor should actually see.

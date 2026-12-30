@@ -63,6 +63,11 @@ jobs:
           # Empty unless reCAPTCHA is switched on; see workers/contact/wrangler.jsonc.
           NEXT_PUBLIC_RECAPTCHA_SITE_KEY: '${{ vars.NEXT_PUBLIC_RECAPTCHA_SITE_KEY }}'
           NEXT_PUBLIC_GOOGLE_ANALYTICS_ID: '${{ secrets.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID }}'
+          # iubenda: the cookie banner and the policy links; see src/data/site.ts.
+          # While they are empty the site has neither, and Analytics runs
+          # without asking.
+          NEXT_PUBLIC_IUBENDA_WIDGET_ID: '${{ vars.NEXT_PUBLIC_IUBENDA_WIDGET_ID }}'
+          NEXT_PUBLIC_IUBENDA_POLICY_ID: '${{ vars.NEXT_PUBLIC_IUBENDA_POLICY_ID }}'
           SENTRY_AUTH_TOKEN: '${{ secrets.SENTRY_AUTH_TOKEN }}'
         # Without the endpoint the build would still pass and publish a form
         # that posts to its own page: better to stop here and keep the site

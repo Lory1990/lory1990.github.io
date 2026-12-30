@@ -1,34 +1,7 @@
 import Image from "next/image"
 import { ArticleData, ArticleDataType } from "@/types"
 import PageWrapper from "@/components/layout/PageWrapper"
-
-function VideoEmbed({ url }: { url: string }) {
-  let embedUrl = url
-  if (url.includes("youtube.com/watch")) {
-    const id = new URL(url).searchParams.get("v")
-    embedUrl = `https://www.youtube.com/embed/${id}`
-  } else if (url.includes("youtu.be/")) {
-    const id = url.split("youtu.be/")[1]?.split("?")[0]
-    embedUrl = `https://www.youtube.com/embed/${id}`
-  } else if (url.includes("youtube.com/live/")) {
-    const parts = url.split("youtube.com/live/")[1]
-    const id = parts?.split("?")[0]
-    const tParam = url.match(/[?&]t=(\d+)/)?.[1]
-    embedUrl = `https://www.youtube.com/embed/${id}${tParam ? `?start=${tParam}` : ""}`
-  }
-
-  return (
-    <div className="relative aspect-video overflow-hidden rounded-lg">
-      <iframe
-        src={embedUrl}
-        title="Video"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen
-        className="absolute inset-0 h-full w-full"
-      />
-    </div>
-  )
-}
+import VideoEmbed from "./VideoEmbed"
 
 function TextBlock({ text }: { text: string }) {
   return (

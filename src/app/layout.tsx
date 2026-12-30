@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Outfit, Nunito } from "next/font/google"
-import { siteConfig } from "@/data/site"
+import Script from "next/script"
+import { iubenda, siteConfig } from "@/data/site"
 import { hasPosts } from "@/lib/blog"
 import { personSchema, websiteSchema } from "@/data/person"
 import Header from "@/components/layout/Header"
@@ -22,6 +23,31 @@ const nunito = Nunito({
   display: "swap",
   weight: ["400", "500"],
 })
+
+const gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID
+
+// gtag.js setup. It loads gtag.js itself and runs at most once per page, so
+// a second copy of the tag can never count a page view twice.
+const gaInit = `if (!window.__gaStarted) {
+  window.__gaStarted = true;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', '${gaId}');
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=${gaId}';
+  document.head.appendChild(s);
+}`
+
+// With the cookie banner on, the browser must not run the tag by itself:
+// as text/plain it stays inert until iubenda activates it, which happens
+// when the visitor accepts measurement (purpose 4).
+const heldUntilConsent = {
+  type: "text/plain",
+  className: "_iub_cs_activate-inline",
+  "data-iub-purposes": "4",
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -144,21 +170,11 @@ export default async function RootLayout({
             "@graph": [personSchema, websiteSchema],
           }}
         />
-        {process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID && (
-          <>
-            <script
-              async
-              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID}`}
-            />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID}');`,
-              }}
-            />
-          </>
+        {gaId && (
+          <script
+            {...(iubenda.widgetUrl && heldUntilConsent)}
+            dangerouslySetInnerHTML={{ __html: gaInit }}
+          />
         )}
       </head>
       <body>
@@ -169,6 +185,14 @@ gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID}');`,
             <Footer />
           </div>
         </RecaptchaProvider>
+        {/*
+          The cookie banner. After hydration on purpose: the widget adds its
+          own scripts to <head>, and doing that before React hydrates makes
+          the server HTML mismatch.
+        */}
+        {iubenda.widgetUrl && (
+          <Script src={iubenda.widgetUrl} strategy="afterInteractive" />
+        )}
       </body>
     </html>
   )

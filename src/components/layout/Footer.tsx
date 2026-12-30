@@ -1,10 +1,17 @@
-import { siteConfig } from "@/data/site"
+import { iubenda, siteConfig } from "@/data/site"
 import { GithubIcon, LinkedinIcon } from "@/components/icons/SocialIcons"
 
 const socialLinks = [
   { icon: GithubIcon, href: siteConfig.social.github, label: "GitHub" },
   { icon: LinkedinIcon, href: siteConfig.social.linkedin, label: "LinkedIn" },
 ]
+
+const policyLinks = iubenda.privacyPolicyUrl
+  ? [
+      { label: "Privacy policy", href: iubenda.privacyPolicyUrl },
+      { label: "Cookie policy", href: iubenda.cookiePolicyUrl },
+    ]
+  : []
 
 export default function Footer() {
   return (
@@ -34,9 +41,35 @@ export default function Footer() {
           ))}
         </div>
 
-        <p className="text-xs text-text-muted">
-          &copy; {new Date().getFullYear()} {siteConfig.name}
-        </p>
+        <div className="flex flex-col items-center gap-2 text-xs text-text-muted md:items-end">
+          <p>
+            &copy; {new Date().getFullYear()} {siteConfig.name}
+          </p>
+          {(policyLinks.length > 0 || iubenda.widgetUrl) && (
+            <nav aria-label="Legal" className="flex flex-wrap justify-center gap-4">
+              {policyLinks.map(({ label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-gold"
+                >
+                  {label}
+                </a>
+              ))}
+              {iubenda.widgetUrl && (
+                // iubenda opens the consent preferences on any link with this class.
+                <a
+                  href="#"
+                  className="iubenda-cs-preferences-link transition-colors hover:text-gold"
+                >
+                  Cookie settings
+                </a>
+              )}
+            </nav>
+          )}
+        </div>
       </div>
     </footer>
   )
