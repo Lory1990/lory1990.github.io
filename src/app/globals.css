@@ -117,6 +117,21 @@
   }
 }
 
+/* === Home story layouts ===
+   The 3D scene sits beside the text on large screens and on short, wide ones
+   (a phone held sideways), where the two cannot be stacked; everywhere else it
+   sits above the text. The two variants are each other's opposite. */
+@custom-variant beside {
+  @media (width >= 64rem), (orientation: landscape) and (height <= 40rem) {
+    @slot;
+  }
+}
+@custom-variant stacked {
+  @media (width < 64rem) and (orientation: portrait), (width < 64rem) and (height > 40rem) {
+    @slot;
+  }
+}
+
 /* === Tailwind v4 Theme === */
 @theme {
   --color-background: var(--bg);

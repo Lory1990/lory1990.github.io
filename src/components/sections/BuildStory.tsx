@@ -41,11 +41,14 @@ export default function BuildStory() {
   return (
     <div data-story className="relative bg-navy">
       <div className="pointer-events-none sticky top-0 h-svh overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_33%,var(--navy-light),transparent_65%)] lg:bg-[radial-gradient(ellipse_at_73%_52%,var(--navy-light),transparent_60%)]" />
-        {/* Where the scene sits: the upper half on small screens, bleeding off both sides, and the right side on large ones. */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_33%,var(--navy-light),transparent_65%)] beside:bg-[radial-gradient(ellipse_at_73%_52%,var(--navy-light),transparent_60%)]" />
+        {/* Where the scene sits. Stacked: the upper half, bleeding off both
+            sides, or less on a short screen, where the bottom 19rem stay free
+            for the step card (the tallest one, on the narrowest phones).
+            Beside: the right half. */}
         <div
           data-story-stage
-          className="absolute -inset-x-6 top-[8%] h-[50%] lg:top-[11%] lg:right-[3%] lg:left-[48%] lg:h-[76%]"
+          className="absolute -inset-x-6 top-[8%] h-[min(50%,calc(92%-19rem))] beside:top-[11%] beside:right-[3%] beside:left-[48%] beside:h-[76%]"
         />
         <SwarmCanvas />
       </div>
@@ -64,10 +67,12 @@ export default function BuildStory() {
                 <li
                   key={step.title}
                   data-story-stop
-                  className="flex min-h-svh items-end pb-4 lg:min-h-[85svh] lg:items-center lg:pb-0"
+                  className="flex min-h-svh items-end pb-4 beside:min-h-[85svh] beside:items-center beside:pb-0 beside:[@media(max-height:40rem)]:pt-17"
                 >
-                  {/* Small screens: a compact card at the bottom, so it stays clear of the scene. */}
-                  <div className="w-full rounded-lg border border-hero-border bg-navy/90 p-4 lg:w-[42%] lg:border-0 lg:bg-transparent lg:p-0">
+                  {/* Stacked: a compact card at the bottom, clear of the scene
+                      above it. Beside: centred, below the page header where the
+                      screen is too short to leave it room anyway. */}
+                  <div className="w-full rounded-lg border border-hero-border bg-navy/90 p-4 beside:w-[42%] beside:border-0 beside:bg-transparent beside:p-0">
                     <p
                       aria-hidden="true"
                       className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-hero-muted"
