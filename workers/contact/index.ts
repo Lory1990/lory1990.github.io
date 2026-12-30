@@ -6,6 +6,8 @@
 //
 // Configuration and deploy commands are in wrangler.jsonc, next to this file.
 
+import { contactEmail } from "./email"
+
 export interface Env {
   BREVO_API_KEY: string
   BREVO_LIST_ID: string
@@ -25,18 +27,6 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // reCAPTCHA v3 scores run from 0.0 (bot) to 1.0 (human); 0.5 is Google's
 // suggested starting threshold.
 const MIN_RECAPTCHA_SCORE = 0.5
-
-const HTML_ENTITIES: Record<string, string> = {
-  "&": "&amp;",
-  "<": "&lt;",
-  ">": "&gt;",
-  '"': "&quot;",
-  "'": "&#39;",
-}
-
-function escapeHtml(text: string): string {
-  return text.replace(/[&<>"']/g, (char) => HTML_ENTITIES[char])
-}
 
 async function postToBrevo(env: Env, path: string, body: unknown): Promise<void> {
   const response = await fetch(`${BREVO_API}${path}`, {
@@ -70,19 +60,14 @@ function sendMessage(
   path: string,
   contactSaved: boolean
 ): Promise<void> {
-  const warning = contactSaved
-    ? ""
-    : "Attenzione: il contatto non è stato salvato nella lista Brevo (dettagli nei log del Worker)."
+  const mail = contactEmail({ email, message, path, siteOrigin: env.ALLOWED_ORIGIN, contactSaved })
   return postToBrevo(env, "/smtp/email", {
-    sender: { name: "lorenzodefrancesco.it", email: env.CONTACT_FROM },
+    sender: { name: mail.senderName, email: env.CONTACT_FROM },
     to: [{ email: env.CONTACT_TO }],
     replyTo: { email },
-    subject: `Nuovo messaggio dal sito (${path})`,
-    htmlContent:
-      `<p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>` +
-      `<p>Da: ${escapeHtml(email)}<br>Pagina: ${escapeHtml(path)}</p>` +
-      (warning && `<p>${warning}</p>`),
-    textContent: `${message}\n\nDa: ${email}\nPagina: ${path}` + (warning && `\n\n${warning}`),
+    subject: mail.subject,
+    htmlContent: mail.html,
+    textContent: mail.text,
   })
 }
 
@@ -132,17 +117,19 @@ const worker = {
     const fields = form as Record<string, unknown>
 
     const email = typeof fields.email === "string" ? fields.email.trim() : ""
-    const message = typeof fields.message === "string" ? fields.message.trim() : ""
-    if (email.length > MAX_EMAIL_LENGTH || !EMAIL_PATTERN.test(email)) {
+    // toWellFormed, here and for the path: half of an emoji, which cutting a
+    // string can leave behind, is not valid in the JSON sent to Brevo.
+    const message = typeof fields.message === "string" ? fields.message.trim().toWellFormed() : ""
+    if (email.length > MAX_EMAIL_LENGTH || !EMAIL_PATTERN.test(email) || !email.isWellFormed()) {
       return reply(400, "Invalid email")
     }
     if (!message || message.length > MAX_MESSAGE_LENGTH) {
       return reply(400, "Invalid message")
     }
-    // The path ends up in the subject line: no control characters there.
+    // The path is printed in the e-mail: no control characters there.
     const path =
       typeof fields.path === "string"
-        ? fields.path.replace(/[\u0000-\u001f\u007f]/g, "").slice(0, MAX_PATH_LENGTH)
+        ? fields.path.replace(/[\u0000-\u001f\u007f]/g, "").slice(0, MAX_PATH_LENGTH).toWellFormed()
         : ""
 
     if (env.RECAPTCHA_SECRET) {

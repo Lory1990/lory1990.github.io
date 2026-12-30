@@ -76,10 +76,10 @@ test("saves the sender in the Brevo list and e-mails the message to the owner", 
   const mail = sentTo("/smtp/email")
   expect(mail.headers).toMatchObject({ "api-key": "brevo-key" })
   expect(mail.body).toMatchObject({
-    sender: { email: "site@example.com" },
+    sender: { name: "visitor@example.com via lorenzodefrancesco.it", email: "site@example.com" },
     to: [{ email: "owner@example.com" }],
     replyTo: { email: "visitor@example.com" },
-    subject: "Nuovo messaggio dal sito (/it/crm)",
+    subject: "Nuovo messaggio dal sito: Hello",
     textContent: "Hello\n\nDa: visitor@example.com\nPagina: /it/crm",
   })
 })
@@ -96,9 +96,10 @@ test("escapes everything the visitor controls in the HTML body", async () => {
 
   const { htmlContent } = sentTo("/smtp/email").body
   expect(htmlContent).toContain("&lt;a href=&quot;https://evil.example&quot;&gt;x&lt;/a&gt;<br>bye")
-  expect(htmlContent).toContain("Da: &lt;b&gt;visitor@example.com")
-  expect(htmlContent).toContain("Pagina: /&lt;i&gt;crm")
-  expect(htmlContent).not.toMatch(/<(a|b|i)[ >]/)
+  expect(htmlContent).toContain("&lt;b&gt;visitor@example.com")
+  expect(htmlContent).toContain("/&lt;i&gt;crm")
+  expect(htmlContent).not.toMatch(/<(b|i)[ >]/)
+  expect(htmlContent).not.toContain('href="https://evil.example')
 })
 
 test.each([
@@ -162,6 +163,13 @@ test.each([
   expect(upstream).not.toHaveBeenCalled()
 })
 
+test("refuses an address with half an emoji in it, which Brevo could not take", async () => {
+  const response = await worker.fetch(post({ ...valid, email: "\ud800a@example.com" }), env)
+
+  expect(response.status).toBe(400)
+  expect(upstream).not.toHaveBeenCalled()
+})
+
 test("when the contact cannot be saved, still delivers the message and tells the owner", async () => {
   failBrevo("/contacts")
 
@@ -189,12 +197,10 @@ test("reports a failure when the message cannot be sent", async () => {
   expect(response.headers.get("Access-Control-Allow-Origin")).toBe(ORIGIN)
 })
 
-test("removes control characters from the path before it reaches the subject", async () => {
+test("removes control characters from the path", async () => {
   await worker.fetch(post({ ...valid, path: "/it/crm\r\nBcc: x@example.com" }), env)
 
-  expect(sentTo("/smtp/email").body.subject).toBe(
-    "Nuovo messaggio dal sito (/it/crmBcc: x@example.com)"
-  )
+  expect(sentTo("/smtp/email").body.textContent).toContain("Pagina: /it/crmBcc: x@example.com")
 })
 
 const withRecaptcha = { ...env, RECAPTCHA_SECRET: "secret" }
