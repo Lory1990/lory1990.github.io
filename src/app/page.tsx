@@ -5,10 +5,7 @@ import {
   Code,
   ExternalLink,
   Zap,
-  Building2,
-  Landmark,
   ArrowRight,
-  ShieldCheck,
 } from "lucide-react"
 import BuildStory from "@/components/sections/BuildStory"
 import ContactSection from "@/components/sections/ContactSection"
@@ -20,6 +17,20 @@ import { GithubIcon } from "@/components/icons/SocialIcons"
 import { siteConfig } from "@/data/site"
 import { IMAGE_ID, PERSON_ID, WEBSITE_ID } from "@/data/person"
 import events from "@/data/events"
+
+// A company logo on a chip that is white in both themes, because the logos
+// are drawn for a light background. The name is in the heading next to it, so
+// the logo itself says nothing to a screen reader. The logos are the
+// companies' own files; TNB has none in public yet and gets its initials.
+const chip = "flex h-12 shrink-0 items-center rounded-lg bg-white px-3 ring-1 ring-black/5"
+
+function CompanyLogo({ src, width, height, className }: { src: string; width: number; height: number; className: string }) {
+  return (
+    <span className={chip}>
+      <Image src={src} alt="" width={width} height={height} className={className} />
+    </span>
+  )
+}
 
 const recentTalks = events
   .filter((e) => e.venue && e.date)
@@ -157,9 +168,12 @@ export default function HomePage() {
             <div className="mb-6 overflow-hidden rounded-lg border border-gold/50 bg-gradient-to-br from-surface to-surface-elevated p-8">
               <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gold/10 text-gold">
-                    <ShieldCheck size={22} />
-                  </div>
+                  <span
+                    aria-hidden="true"
+                    className={`${chip} font-heading text-sm font-semibold tracking-[0.15em] text-[#141C26]`}
+                  >
+                    TNB
+                  </span>
                   <div>
                     <div className="flex flex-wrap items-center gap-3">
                       <h3 className="font-heading text-xl text-text-primary">
@@ -204,10 +218,13 @@ export default function HomePage() {
           <div className="grid gap-6 md:grid-cols-2">
             <ScrollReveal>
               <div className="flex h-full flex-col rounded-lg border border-gold/40 bg-surface p-8">
-                <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gold/10 text-gold">
-                    <Building2 size={22} />
-                  </div>
+                <div className="flex flex-col items-start gap-4 xl:flex-row xl:items-center">
+                  <CompanyLogo
+                    src="/img/companies/azimut-marketplace.svg"
+                    width={2068}
+                    height={1188}
+                    className="h-8 w-auto"
+                  />
                   <div>
                     <h3 className="font-heading text-xl text-text-primary">
                       Azimut Marketplace
@@ -240,9 +257,10 @@ export default function HomePage() {
             </ScrollReveal>
             <ScrollReveal delay={0.1}>
               <div className="flex h-full flex-col rounded-lg border border-gold/40 bg-surface p-8">
-                <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gold/10 text-gold">
-                    <Landmark size={22} />
+                <div className="flex flex-col items-start gap-4 xl:flex-row xl:items-center">
+                  <div className="flex gap-2">
+                    <CompanyLogo src="/img/companies/fabrick.svg" width={600} height={144} className="h-5 w-auto" />
+                    <CompanyLogo src="/img/companies/sella.svg" width={117} height={42} className="h-6 w-auto" />
                   </div>
                   <div>
                     <h3 className="font-heading text-xl text-text-primary">
