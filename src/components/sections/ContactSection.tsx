@@ -4,7 +4,6 @@ import { useState, useCallback } from "react"
 import { usePathname } from "next/navigation"
 import { Send, Loader2, CheckCircle } from "lucide-react"
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3"
-import emailjs from "@emailjs/browser"
 import { siteConfig } from "@/data/site"
 
 export default function ContactSection() {
@@ -24,7 +23,7 @@ export default function ContactSection() {
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault()
-      if (!email || !message) return
+      if (!email || !message.trim()) return
 
       setLoading(true)
       setError("")
@@ -35,17 +34,15 @@ export default function ContactSection() {
           recaptchaToken = await executeRecaptcha("contact_form")
         }
 
-        await emailjs.send(
-          process.env.NEXT_PUBLIC_EMAILJS_SERVICEID!,
-          process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE!,
-          {
-            email,
-            text: message,
-            path: pathname,
-            "g-recaptcha-response": recaptchaToken,
-          },
-          process.env.NEXT_PUBLIC_EMAILJS_APIKEY!
-        )
+        // The Worker in workers/contact, which holds the Brevo API key.
+        const response = await fetch(process.env.NEXT_PUBLIC_CONTACT_ENDPOINT!, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, message, path: pathname, recaptchaToken }),
+        })
+        if (!response.ok) {
+          throw new Error(`Contact endpoint answered ${response.status}`)
+        }
         setSent(true)
       } catch {
         setError("Something went wrong. Please try again.")
@@ -88,6 +85,8 @@ export default function ContactSection() {
             <textarea
               required
               rows={4}
+              // The Worker in workers/contact refuses longer messages.
+              maxLength={5000}
               placeholder="Your message"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
@@ -106,6 +105,11 @@ export default function ContactSection() {
               )}
               {loading ? "Sending..." : "Send Message"}
             </button>
+            <p className="text-balance text-xs text-text-muted">
+              {pathname.startsWith("/it/")
+                ? "Salvo la tua email tra i miei contatti su Brevo e ricevo il messaggio per posta, per risponderti e ricontattarti su questa richiesta. Puoi chiedermi di cancellarli quando vuoi."
+                : "I save your email in my contacts on Brevo and receive your message by email, to reply and follow up on this request. You can ask me to delete them at any time."}
+            </p>
           </form>
         )}
       </div>

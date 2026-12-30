@@ -1,0 +1,42 @@
+{
+  // First release, from this directory. The secrets come first: the deploy
+  // refuses to run while one of the required ones is missing.
+  //   npx wrangler secret put BREVO_API_KEY     Brevo API key
+  //   npx wrangler secret put BREVO_LIST_ID     numeric id of the Brevo list the senders are added to
+  //   npx wrangler secret put CONTACT_TO        address that receives the messages (kept out of this public repo)
+  //   npx wrangler secret put CONTACT_FROM      sender address, on the domain authenticated in Brevo
+  //   npx wrangler deploy
+  // Later releases only need the last command: the secrets stay.
+  //
+  // In Brevo, Security > Authorized IPs can keep blocking unknown addresses:
+  // with the block active and no address added for the Worker, Brevo accepted
+  // its calls and refused the same key from a laptop (checked 2026-12-30). If
+  // Brevo ever answers 401 "unrecognised IP address", the address to authorize
+  // on that page is the one in the error, which is in the Worker's logs.
+  //
+  // Optional: RECAPTCHA_SECRET (same command) makes a valid reCAPTCHA v3 token
+  // mandatory. Set it only together with the NEXT_PUBLIC_RECAPTCHA_SITE_KEY
+  // variable of the site build: alone, every message is refused.
+  //
+  // The site reads the Worker's URL at build time from the GitHub Actions
+  // variable NEXT_PUBLIC_CONTACT_ENDPOINT (environment github-pages).
+  "name": "lorenzodefrancesco-contact",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    // Only pages served from this origin may post to the Worker.
+    "ALLOWED_ORIGIN": "https://lorenzodefrancesco.it"
+  },
+  "secrets": {
+    "required": ["BREVO_API_KEY", "BREVO_LIST_ID", "CONTACT_TO", "CONTACT_FROM"]
+  },
+  // Messages per visitor address: 5 a minute.
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
+  // Every Monday at 06:00 UTC: the read that keeps the Brevo key from expiring
+  // (scheduled() in index.ts).
+  "triggers": { "crons": ["0 6 * * MON"] },
+  // Keeps the Worker's logs, where a contact that could not be saved is explained.
+  "observability": { "enabled": true }
+}

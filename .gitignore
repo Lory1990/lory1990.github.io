@@ -6,3 +6,6 @@ out
 *.tsbuildinfo
 # Sentry Config File
 .sentryclirc
+# Cloudflare Worker: local state and local secrets
+.wrangler
+.dev.vars

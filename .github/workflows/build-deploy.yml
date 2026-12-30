@@ -57,12 +57,19 @@ jobs:
 
       - name: Build
         env:
-          NEXT_PUBLIC_EMAILJS_APIKEY: '${{ secrets.NEXT_PUBLIC_EMAILJS_APIKEY }}'
-          NEXT_PUBLIC_EMAILJS_SERVICEID: '${{ secrets.NEXT_PUBLIC_EMAILJS_SERVICEID }}'
-          NEXT_PUBLIC_EMAILJS_TEMPLATE: '${{ secrets.NEXT_PUBLIC_EMAILJS_TEMPLATE }}'
+          # URL of the Worker in workers/contact. A variable, not a secret:
+          # it ends up in the public JavaScript anyway.
+          NEXT_PUBLIC_CONTACT_ENDPOINT: '${{ vars.NEXT_PUBLIC_CONTACT_ENDPOINT }}'
+          # Empty unless reCAPTCHA is switched on; see workers/contact/wrangler.jsonc.
+          NEXT_PUBLIC_RECAPTCHA_SITE_KEY: '${{ vars.NEXT_PUBLIC_RECAPTCHA_SITE_KEY }}'
           NEXT_PUBLIC_GOOGLE_ANALYTICS_ID: '${{ secrets.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID }}'
           SENTRY_AUTH_TOKEN: '${{ secrets.SENTRY_AUTH_TOKEN }}'
-        run: pnpm build
+        # Without the endpoint the build would still pass and publish a form
+        # that posts to its own page: better to stop here and keep the site
+        # that is online.
+        run: |
+          : "${NEXT_PUBLIC_CONTACT_ENDPOINT:?is not set in the github-pages environment}"
+          pnpm build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
