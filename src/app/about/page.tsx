@@ -1,10 +1,9 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 import { Code } from "lucide-react"
-import { GithubIcon, LinkedinIcon } from "@/components/icons/SocialIcons"
 import PageWrapper from "@/components/layout/PageWrapper"
 import SectionTitle from "@/components/ui/SectionTitle"
+import AboutOpening from "@/components/sections/AboutOpening"
 import CareerStory from "@/components/sections/CareerStory"
 import ContactSection from "@/components/sections/ContactSection"
 import ScrollReveal from "@/components/ui/ScrollReveal"
@@ -60,11 +59,6 @@ export const metadata: Metadata = {
   },
 }
 
-const socialLinks = [
-  { icon: GithubIcon, href: siteConfig.social.github, label: "GitHub" },
-  { icon: LinkedinIcon, href: siteConfig.social.linkedin, label: "LinkedIn" },
-]
-
 const highlights = [
   { value: "10+", label: "Years of Experience" },
   { value: "€700k+", label: "IT Costs Reduced" },
@@ -114,93 +108,7 @@ export default function AboutPage() {
           ],
         }}
       />
-      {/* Hero — photo + name */}
-      <section className="relative overflow-hidden pb-10 pt-32">
-        <div className="absolute inset-0 bg-gradient-to-b from-navy via-navy-light/40 to-background" />
-        <PageWrapper className="relative z-10">
-          <ScrollReveal>
-            <div className="flex flex-col items-center gap-8 md:flex-row md:items-center">
-              <div className="relative h-40 w-40 shrink-0 overflow-hidden">
-                <Image
-                  src="/img/lorenzo-de-francesco.jpeg"
-                  alt="Lorenzo De Francesco"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <div>
-                <p className="text-sm font-medium uppercase tracking-[0.3em] text-gold">
-                  About
-                </p>
-                <h1 className="mt-2 font-heading text-4xl text-text-primary md:text-5xl">
-                  Lorenzo De Francesco
-                </h1>
-                <p className="mt-2 text-lg text-text-secondary">
-                  Leading the technology development at TNB Project (Gruppo
-                  Azimut) &amp; CTO at Azimut Marketplace &mdash; 10+ years in
-                  Fintech
-                </p>
-                <div className="mt-4 flex gap-3">
-                  {socialLinks.map(({ icon: Icon, href, label }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-text-secondary transition-all hover:border-gold hover:text-gold"
-                      aria-label={label}
-                    >
-                      <Icon size={16} />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </ScrollReveal>
-        </PageWrapper>
-      </section>
-
-      {/* Bio */}
-      <PageWrapper className="py-8">
-        <ScrollReveal>
-          <div className="max-w-3xl space-y-4 leading-relaxed text-text-secondary">
-            <p>
-              I turn IT from a cost center into a strategic asset. I&apos;m a
-              CTO with 10+ years in fintech and banking. In finance, trust is
-              the real product, and technology either protects it or puts it
-              at risk. The hardest problems I deal with are rarely technical:
-              they are about governance, cost, risk and people.
-            </p>
-            <h3 className="pt-4 font-heading text-xl text-text-primary">
-              What I do today
-            </h3>
-            <p>
-              At TNB Project (Gruppo Azimut) I lead the technology development
-              of Italy&apos;s first wealth management bank, where AI works for
-              the financial advisor. AI also shapes how the bank works:
-              business teams build the apps they need with AI, within rules
-              that keep every app compliant with banking regulations.
-            </p>
-            <p>
-              Before that, as CTO of Azimut Marketplace, a CONSOB-regulated
-              fintech platform where I still lead technology, I built the IT
-              department from scratch, cut recurring IT costs by about 70%
-              (over €700k) and wrote the IT policies required by Bank of Italy
-              and CONSOB.
-            </p>
-            <h3 className="pt-4 font-heading text-xl text-text-primary">
-              What I work on
-            </h3>
-            <ul className="list-disc space-y-1 pl-5">
-              <li>Regulated platforms that stay secure and auditable as they grow</li>
-              <li>AI and agents in regulated environments, without losing control</li>
-              <li>Technology compliance: DORA, NIS2, AI Act, GDPR, ISO 9001</li>
-              <li>Making IT speak the language of the CFO and the board</li>
-              <li>Engineering teams and a strong technical culture</li>
-            </ul>
-          </div>
-        </ScrollReveal>
-      </PageWrapper>
+      <AboutOpening />
 
       {/* Key Numbers */}
       <div className="border-t border-border bg-surface/50 py-16">
@@ -322,7 +230,10 @@ export default function AboutPage() {
         </PageWrapper>
       </div>
 
-      <CareerStory events={career} />
+      {/* The opening links here. */}
+      <div id="career">
+        <CareerStory events={career} />
+      </div>
 
       <ContactSection />
     </>

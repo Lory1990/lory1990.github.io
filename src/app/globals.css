@@ -164,8 +164,11 @@
 
 /* === Base === */
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  /* A jump inside a page can be thousands of pixels long. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {

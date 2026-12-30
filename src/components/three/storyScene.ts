@@ -9,7 +9,8 @@
 //
 // DOM contract, read from the element passed as `story`:
 // - [data-story-stop]: one element per timeline stop, in order. A stop is
-//   reached when the middle of its element crosses the focus line.
+//   reached when the middle of its element crosses the focus line. A story
+//   without stops stays at the end of the timeline.
 // - [data-story-focus]: where the focus line is; without one it is the middle
 //   of the viewport.
 // - `stage` is the box, inside the pinned layer, the scene has to fit in.
@@ -111,7 +112,7 @@ function startScene(
 
   const stops = Array.from(story.querySelectorAll<HTMLElement>("[data-story-stop]"))
   const focus = story.querySelector("[data-story-focus]")
-  // People who ask for less motion get the last stop, standing still.
+  // People who ask for less motion get the end of the story, standing still.
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
   const scene = new Scene()
@@ -143,6 +144,7 @@ function startScene(
   for (const clip of gltf.animations) mixer.clipAction(clip).play()
   // Just short of the end: at the exact duration a looping clip wraps to 0.
   const end = Math.max(...gltf.animations.map((clip) => clip.duration)) - 1e-3
+  const last = stops.length ? stops.length - 1 : end / SECONDS_PER_STOP
 
   // What the Blender camera frames is what must fit in the stage.
   const camera = gltf.cameras[0] as PerspectiveCamera
@@ -195,7 +197,7 @@ function startScene(
   function draw(now: number) {
     const elapsed = lastTime ? MathUtils.clamp((now - lastTime) / 1000, 0, 0.1) : 0
     lastTime = now
-    const target = still ? stops.length - 1 : readPosition(stops, focus)
+    const target = still || !stops.length ? last : readPosition(stops, focus)
     // Ease towards the scroll position so a wheel notch does not look stepped.
     position = position < 0 ? target : position + (target - position) * (1 - Math.exp(-elapsed * 8))
 
