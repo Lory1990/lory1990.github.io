@@ -714,10 +714,10 @@ def build_scene():
     bpy.ops.wm.save_as_mainfile(filepath=str(BLEND_PATH))
 
 
-def export_glb():
-    GLB_PATH.parent.mkdir(parents=True, exist_ok=True)
+def export_glb(path=GLB_PATH, **options):
+    path.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.export_scene.gltf(
-        filepath=str(GLB_PATH),
+        filepath=str(path),
         export_format="GLB",
         export_cameras=True,
         export_apply=True,
@@ -727,6 +727,7 @@ def export_glb():
         export_animation_mode="SCENE",
         export_anim_scene_split_object=False,
         export_frame_range=True,
+        **options,
     )
 
 
@@ -747,4 +748,5 @@ def main():
         render_previews(args[args.index("--preview") + 1])
 
 
-main()
+if __name__ == "__main__":
+    main()

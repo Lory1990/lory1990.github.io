@@ -5,7 +5,7 @@ import { Code } from "lucide-react"
 import { GithubIcon, LinkedinIcon } from "@/components/icons/SocialIcons"
 import PageWrapper from "@/components/layout/PageWrapper"
 import SectionTitle from "@/components/ui/SectionTitle"
-import ExperienceTimeline from "@/components/sections/ExperienceTimeline"
+import CareerStory from "@/components/sections/CareerStory"
 import ContactSection from "@/components/sections/ContactSection"
 import ScrollReveal from "@/components/ui/ScrollReveal"
 import JsonLd from "@/components/seo/JsonLd"
@@ -322,13 +322,7 @@ export default function AboutPage() {
         </PageWrapper>
       </div>
 
-      {/* Career Timeline */}
-      <PageWrapper className="py-24">
-        <ScrollReveal>
-          <SectionTitle>Experience</SectionTitle>
-        </ScrollReveal>
-        <ExperienceTimeline events={career} />
-      </PageWrapper>
+      <CareerStory events={career} />
 
       <ContactSection />
     </>

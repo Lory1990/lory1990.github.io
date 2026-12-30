@@ -1,5 +1,8 @@
 import { TimelineEvent } from "@/types"
 
+// On the About page every role has a 3D station of its own, paired with it by
+// position (src/components/sections/CareerStory.tsx): a role added, removed
+// or moved here needs its station too.
 const career: TimelineEvent[] = [
   {
     position: "IT Manager · Technology Lead",

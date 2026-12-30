@@ -117,7 +117,7 @@
   }
 }
 
-/* === Home story layouts ===
+/* === Story layouts ===
    The 3D scene sits beside the text on large screens and on short, wide ones
    (a phone held sideways), where the two cannot be stacked; everywhere else it
    sits above the text. The two variants are each other's opposite. */
